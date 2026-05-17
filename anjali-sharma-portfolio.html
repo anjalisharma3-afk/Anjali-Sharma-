@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Anjali Sharma — Creative Producer & Media Professional</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ink:   #16100a;
+      --cream: #faf7f2;
+      --warm:  #f3ece0;
+      --gold:  #b8843a;
+      --gold2: #d4a55a;
+      --muted: #7a6e5f;
+      --line:  #e0d6c8;
+      --white: #ffffff;
+      --dark:  #1a1208;
+    }
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body {
+      background:var(--cream); color:var(--ink);
+      font-family:'Outfit',sans-serif; font-weight:300;
+      line-height:1.75; overflow-x:hidden;
+    }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(28px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    @keyframes growLine { from { width:0; } to { width:52px; } }
+    @keyframes spin { to { transform:rotate(360deg); } }
+
+    /* NAV */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:200;
+      display:flex; justify-content:space-between; align-items:center;
+      padding:1rem 6vw;
+      background:rgba(22,16,10,.93); backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(184,132,58,.14);
+    }
+    .nav-logo {
+      font-family:'Cormorant Garamond',serif; font-size:1.2rem;
+      color:var(--cream); letter-spacing:.06em; text-decoration:none;
+    }
+    .nav-logo span { color:var(--gold2); font-style:italic; }
+    .nav-links { display:flex; gap:1.8rem; list-style:none; }
+    .nav-links a {
+      color:#b0a898; text-decoration:none; font-size:.7rem;
+      letter-spacing:.16em; text-transform:uppercase; font-weight:500; transition:color .2s;
+    }
+    .nav-links a:hover { color:var(--gold2); }
+
+    /* HERO */
+    #hero {
+      min-height:100vh; display:flex; align-items:flex-end;
+      padding:10rem 6vw 6rem; background:var(--ink);
+      position:relative; overflow:hidden;
+    }
+    #hero::before {
+      content:''; position:absolute; inset:0;
+      background:
+        radial-gradient(ellipse 60% 70% at 80% 35%, #241504 0%, transparent 65%),
+        radial-gradient(ellipse 40% 55% at 10% 85%, #1c0e04 0%, transparent 60%);
+    }
+    #hero::after {
+      content:''; position:absolute; inset:0; opacity:.025; pointer-events:none;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)'/%3E%3C/svg%3E");
+      background-size:300px;
+    }
+    .hero-ring {
+      position:absolute; right:8vw; top:50%; transform:translateY(-50%);
+      width:320px; height:320px; border-radius:50%;
+      border:1px solid rgba(184,132,58,.1);
+      display:flex; align-items:center; justify-content:center;
+    }
+    .hero-ring::before {
+      content:''; position:absolute; inset:22px; border-radius:50%;
+      border:1px dashed rgba(184,132,58,.14);
+      animation:spin 30s linear infinite;
+    }
+    .hero-ring-inner {
+      width:170px; height:170px; border-radius:50%;
+      border:1px solid rgba(184,132,58,.12);
+      background:rgba(184,132,58,.03);
+      display:flex; flex-direction:column; align-items:center;
+      justify-content:center; gap:.25rem; text-align:center;
+    }
+    .ring-num {
+      font-family:'Cormorant Garamond',serif;
+      font-size:3rem; font-weight:300; color:var(--gold2); line-height:1;
+    }
+    .ring-lbl { font-size:.58rem; letter-spacing:.18em; text-transform:uppercase; color:#6a6050; }
+
+    .hero-content { position:relative; z-index:1; max-width:700px; }
+    .hero-eyebrow {
+      display:flex; align-items:center; gap:1rem; margin-bottom:1.6rem;
+      opacity:0; animation:fadeUp .7s .3s forwards;
+    }
+    .hero-eyebrow span {
+      font-size:.67rem; letter-spacing:.26em; text-transform:uppercase;
+      color:var(--gold2); font-weight:500;
+    }
+    .eline { height:1px; width:0; background:var(--gold); animation:growLine .9s .9s forwards; }
+
+    .hero-name {
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(3.6rem,10vw,8rem);
+      font-weight:300; line-height:1.0; color:var(--cream);
+      opacity:0; animation:fadeUp .9s .5s forwards;
+    }
+    .hero-name em { font-style:italic; color:var(--gold2); }
+
+    .hero-roles {
+      margin-top:1.1rem;
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(.95rem,2vw,1.4rem);
+      font-weight:300; font-style:italic; color:#9a8878;
+      opacity:0; animation:fadeUp .8s .72s forwards;
+    }
+    .hero-bio {
+      margin-top:1.8rem; max-width:510px;
+      font-size:.92rem; color:#8a7e6f; line-height:1.85;
+      opacity:0; animation:fadeUp .8s .92s forwards;
+    }
+    .hero-stats {
+      margin-top:2.8rem; display:flex; gap:2.8rem; flex-wrap:wrap;
+      opacity:0; animation:fadeUp .8s 1.1s forwards;
+    }
+    .stat { display:flex; flex-direction:column; gap:.2rem; }
+    .stat-num {
+      font-family:'Cormorant Garamond',serif;
+      font-size:2.5rem; font-weight:300; color:var(--gold2); line-height:1;
+    }
+    .stat-lbl { font-size:.6rem; letter-spacing:.18em; text-transform:uppercase; color:#5a5040; }
+    .hero-btns {
+      margin-top:2.8rem; display:flex; gap:1.1rem; flex-wrap:wrap;
+      opacity:0; animation:fadeUp .8s 1.28s forwards;
+    }
+    .btn {
+      display:inline-flex; align-items:center; gap:.4rem;
+      padding:.76rem 1.85rem; font-size:.72rem; font-weight:500;
+      letter-spacing:.16em; text-transform:uppercase; text-decoration:none;
+      border-radius:1px; transition:all .22s; font-family:'Outfit',sans-serif;
+    }
+    .btn-gold { background:var(--gold); color:var(--ink); }
+    .btn-gold:hover { background:var(--gold2); }
+    .btn-ghost { border:1px solid rgba(184,132,58,.38); color:var(--gold2); }
+    .btn-ghost:hover { border-color:var(--gold2); background:rgba(184,132,58,.07); }
+
+    /* SECTIONS */
+    section { padding:7rem 6vw; }
+    .stag { display:flex; align-items:center; gap:1rem; margin-bottom:.7rem; }
+    .stag span { font-size:.63rem; letter-spacing:.26em; text-transform:uppercase; color:var(--gold); font-weight:500; }
+    .stag-line { height:1px; width:52px; background:var(--gold); }
+    h2 {
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(2rem,4vw,3rem); font-weight:300; line-height:1.2;
+    }
+    p { color:var(--muted); }
+
+    /* ABOUT */
+    #about {
+      background:var(--warm);
+      display:grid; grid-template-columns:1fr 1.35fr; gap:5rem; align-items:start;
+    }
+    .quote-card {
+      background:var(--ink); padding:2.4rem 2.2rem;
+      border-left:3px solid var(--gold); position:relative; overflow:hidden;
+    }
+    .quote-card::after {
+      content:'"'; position:absolute; bottom:-.8rem; right:1rem;
+      font-family:'Cormorant Garamond',serif;
+      font-size:7rem; font-weight:300; line-height:1; color:rgba(184,132,58,.09);
+    }
+    .quote-card p {
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.1rem; font-style:italic; font-weight:300;
+      color:#bfb0a0; line-height:1.75;
+    }
+    .quote-attr {
+      margin-top:1.4rem; font-size:.63rem; letter-spacing:.2em;
+      text-transform:uppercase; color:var(--gold);
+      font-style:normal; font-family:'Outfit',sans-serif;
+    }
+    .tags { margin-top:2rem; display:flex; flex-wrap:wrap; gap:.55rem; }
+    .tag {
+      padding:.3rem .82rem; font-size:.7rem; letter-spacing:.08em;
+      border:1px solid var(--line); color:var(--muted); border-radius:2px;
+    }
+    .about-right h2 { margin-bottom:1.4rem; }
+    .about-right p { margin-bottom:1.1rem; line-height:1.88; }
+    .info-grid { margin-top:2rem; display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .info-box { padding:1.1rem 1.3rem; background:var(--white); border-top:2px solid var(--gold); }
+    .ib-lbl { font-size:.59rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); font-weight:500; margin-bottom:.25rem; }
+    .ib-val { font-size:.87rem; color:var(--ink); font-weight:400; }
+
+    /* EXPERIENCE */
+    #experience { background:var(--cream); }
+    .exp-wrap { margin-top:3.5rem; }
+    .exp-item {
+      display:grid; grid-template-columns:185px 1fr; gap:2.5rem;
+      padding:2.4rem 0; border-top:1px solid var(--line);
+    }
+    .exp-item:last-child { border-bottom:1px solid var(--line); }
+    .exp-period { font-size:.78rem; color:var(--muted); line-height:1.5; }
+    .exp-org {
+      display:inline-block; margin-top:.45rem;
+      font-size:.63rem; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); font-weight:500;
+    }
+    .exp-title {
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.45rem; font-weight:400; color:var(--ink);
+      line-height:1.2; margin-bottom:.95rem;
+    }
+    .exp-list { list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+    .exp-list li { display:flex; gap:.7rem; font-size:.89rem; color:var(--muted); line-height:1.65; }
+    .exp-list li::before { content:'—'; color:var(--gold); flex-shrink:0; }
+
+    /* EXPERTISE */
+    #expertise { background:var(--ink); }
+    #expertise h2 { color:var(--cream); margin-bottom:.6rem; }
+    #expertise .stag span { color:var(--gold2); }
+    #expertise .stag-line { background:var(--gold2); }
+    #expertise > p { color:#7a6e5f; margin-bottom:3.5rem; max-width:510px; }
+    .expertise-grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+      gap:1px; background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.05);
+    }
+    .exp-card { background:#1a1208; padding:2.2rem 2rem; transition:background .25s; }
+    .exp-card:hover { background:#221a0e; }
+    .exp-card-icon { font-size:1.4rem; margin-bottom:.9rem; }
+    .exp-card-title {
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.18rem; font-weight:400; color:var(--cream); margin-bottom:.5rem;
+    }
+    .exp-card-desc { font-size:.84rem; color:#6a6050; line-height:1.75; }
+
+    /* SKILLS */
+    #skills { background:var(--warm); }
+    .skills-cols { margin-top:3rem; display:grid; grid-template-columns:1fr 1fr; gap:2.5rem 4rem; }
+    .skill-row { margin-bottom:1.5rem; }
+    .skill-top { display:flex; justify-content:space-between; margin-bottom:.48rem; }
+    .skill-name { font-size:.82rem; font-weight:500; color:var(--ink); }
+    .skill-pct  { font-size:.75rem; color:var(--gold); font-weight:500; }
+    .skill-bar  { height:2px; background:var(--line); border-radius:2px; overflow:hidden; }
+    .skill-fill {
+      height:100%;
+      background:linear-gradient(90deg,var(--gold),var(--gold2));
+      border-radius:2px; transform:scaleX(0); transform-origin:left;
+    }
+
+    /* EDUCATION */
+    #education { background:var(--cream); }
+    .edu-grid { margin-top:3rem; display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:1.5rem; }
+    .edu-card {
+      background:var(--white); padding:2rem 2.2rem;
+      border-bottom:3px solid var(--gold); transition:transform .22s;
+    }
+    .edu-card:hover { transform:translateY(-4px); }
+    .edu-badge {
+      display:inline-block; margin-bottom:.8rem;
+      font-size:.59rem; letter-spacing:.2em; text-transform:uppercase;
+      color:var(--white); background:var(--gold);
+      padding:.2rem .65rem; border-radius:1px; font-weight:500;
+    }
+    .edu-deg {
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.18rem; font-weight:400; color:var(--ink);
+      margin-bottom:.35rem; line-height:1.3;
+    }
+    .edu-inst { font-size:.84rem; color:var(--muted); }
+
+    /* RECOGNITION */
+    #recognition { background:var(--warm); }
+    .rec-grid { margin-top:3rem; display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1.5rem; }
+    .rec-card {
+      padding:2rem 1.8rem; border:1px solid var(--line);
+      position:relative; transition:border-color .25s;
+    }
+    .rec-card:hover { border-color:var(--gold); }
+    .rec-num {
+      position:absolute; top:1.2rem; right:1.4rem;
+      font-family:'Cormorant Garamond',serif;
+      font-size:3rem; font-weight:300; color:rgba(184,132,58,.1); line-height:1;
+    }
+    .rec-title {
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.1rem; font-weight:400; color:var(--ink); margin-bottom:.45rem;
+    }
+    .rec-desc { font-size:.85rem; color:var(--muted); line-height:1.7; }
+
+    /* CONTACT */
+    #contact {
+      background:var(--ink); text-align:center;
+      position:relative; overflow:hidden;
+    }
+    #contact::before {
+      content:''; position:absolute; inset:0;
+      background:radial-gradient(ellipse 70% 60% at 50% 110%, #281504 0%, transparent 70%);
+    }
+    #contact > * { position:relative; z-index:1; }
+    #contact h2 { color:var(--cream); margin-bottom:.8rem; }
+    #contact .stag { justify-content:center; }
+    #contact .stag span { color:var(--gold2); }
+    #contact .stag-line { background:var(--gold2); }
+    .contact-sub { max-width:400px; margin:0 auto 3rem; font-size:.92rem; color:#8a7e6f; }
+    .contact-blocks { display:flex; justify-content:center; gap:1.2rem; flex-wrap:wrap; margin-bottom:3rem; }
+    .cblock {
+      padding:1.4rem 1.8rem; min-width:185px;
+      border:1px solid rgba(184,132,58,.18);
+      display:flex; flex-direction:column; gap:.28rem; align-items:center;
+      text-decoration:none; transition:border-color .25s;
+    }
+    .cblock:hover { border-color:rgba(184,132,58,.55); }
+    .cb-lbl { font-size:.59rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); font-weight:500; }
+    .cb-val { font-size:.86rem; color:#c0b0a0; word-break:break-all; }
+
+    footer {
+      background:#0d0905; text-align:center;
+      padding:1.4rem; font-size:.68rem; color:#3a3028; letter-spacing:.1em;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+      nav { padding:.9rem 5vw; }
+      .nav-links { gap:1rem; }
+      .nav-links a { font-size:.6rem; letter-spacing:.1em; }
+      section { padding:5rem 5vw; }
+      #about { grid-template-columns:1fr; gap:2.5rem; }
+      .exp-item { grid-template-columns:1fr; gap:.6rem; }
+      .hero-ring { display:none; }
+      .skills-cols { grid-template-columns:1fr; }
+      .info-grid { grid-template-columns:1fr; }
+      #hero { padding:8rem 5vw 5rem; }
+      .hero-stats { gap:2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">Anjali <span>Sharma</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-ring">
+    <div class="hero-ring-inner">
+      <div class="ring-num">15+</div>
+      <div class="ring-lbl">Years in<br>Media</div>
+    </div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span>Media · Content · Storytelling</span>
+      <div class="eline"></div>
+    </div>
+    <h1 class="hero-name">Anjali<br><em>Sharma</em></h1>
+    <div class="hero-roles">Creative Producer · Content Researcher · Life Coach · Guest Lecturer</div>
+    <p class="hero-bio">
+      A media professional with 15+ years shaping stories that matter — from national television
+      at CNBC TV18 to independent documentary filmmaking, brand storytelling, and digital content strategy.
+    </p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">15+</div><div class="stat-lbl">Years Experience</div></div>
+      <div class="stat"><div class="stat-num">4+</div><div class="stat-lbl">Major Networks</div></div>
+      <div class="stat"><div class="stat-num">Top 30</div><div class="stat-lbl">Positivity Blog</div></div>
+      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">Years Blogging</div></div>
+    </div>
+    <div class="hero-btns">
+      <a class="btn btn-gold" href="#experience">View My Work</a>
+      <a class="btn btn-ghost" href="#contact">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-left">
+    <div class="stag"><div class="stag-line"></div><span>About Me</span></div>
+    <div class="quote-card">
+      <p>"Every story — whether told on a national news network or a personal blog — has the power to shift perspectives and inspire change."</p>
+      <div class="quote-attr">— Anjali Sharma</div>
+    </div>
+    <div class="tags">
+      <div class="tag">Chandigarh, India</div>
+      <div class="tag">Open to Remote</div>
+      <div class="tag">Hindi · English · Punjabi</div>
+      <div class="tag">Life Coach Certified</div>
+      <div class="tag">Public Speaker</div>
+      <div class="tag">Guest Lecturer</div>
+    </div>
+  </div>
+  <div class="about-right">
+    <div class="stag"><div class="stag-line"></div><span>My Story</span></div>
+    <h2>Dynamic Media Professional &amp; Creative Storyteller</h2>
+    <p>
+      With over 15 years spanning television production, content research, and digital media,
+      I bring a rare blend of creative vision and analytical thinking to every project. My career
+      began as an independent documentary filmmaker — producing work for the Mental Health Foundation
+      and covering Wills Lifestyle India Fashion Week — before joining Network18 as TV Producer
+      for CNBC TV18 and CNBC Awaaz.
+    </p>
+    <p>
+      At Network18 I collaborated with iconic brands including Blackberry, Lufthansa, ICICI,
+      TATA, Bajaj, and CEAT — delivering sponsored feature shows, award events, and documentaries
+      for national audiences. I've since worked with Prime Focus World, Sri Adhikari Brothers /
+      Zee Zindagi, Balaji Telefilms, and K2 Media as a Creative Producer.
+    </p>
+    <p>
+      In 2016 I founded <em>Positive Side of the Coin</em> — ranked Top 30 Positivity Blog (2019)
+      and Top 100 Indian Lifestyle Blog (2019). I am also a certified Life Coach and guest lecturer
+      at Aat Media College, Mumbai, covering documentary filmmaking and research methodology.
+    </p>
+    <div class="info-grid">
+      <div class="info-box"><div class="ib-lbl">Location</div><div class="ib-val">Chandigarh, India</div></div>
+      <div class="info-box"><div class="ib-lbl">Availability</div><div class="ib-val">Open to Remote Roles</div></div>
+      <div class="info-box"><div class="ib-lbl">Email</div><div class="ib-val">anjali.sharma3@gmail.com</div></div>
+      <div class="info-box"><div class="ib-lbl">Phone</div><div class="ib-val">+91-9820171332</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="stag"><div class="stag-line"></div><span>Work Experience</span></div>
+  <h2>A Career Built<br>on Storytelling</h2>
+  <div class="exp-wrap">
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-period">2016 – Aug 2024</div>
+        <div class="exp-org">Positive Side of the Coin</div>
+      </div>
+      <div>
+        <div class="exp-title">Founder &amp; Content Creator / Researcher</div>
+        <ul class="exp-list">
+          <li>Built and managed an independent blog focused on positive thinking, mindset, and lifestyle — ranked Top 30 Positivity Blog (2019) and Top 100 Indian Lifestyle Blog (2019).</li>
+          <li>Executed long-term research projects synthesising psychology, wellness, and productivity into structured, insight-driven articles for a loyal, growing readership.</li>
+          <li>Analysed audience engagement data to identify high-interest topics and drive consistent organic traffic growth.</li>
+          <li>Developed curriculum and delivered guest lectures at Aat Media College, Mumbai (2018–2019) on documentary filmmaking and research methodology.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-period">Jan 2016 – May 2023</div>
+        <div class="exp-org">K2 Media</div>
+      </div>
+      <div>
+        <div class="exp-title">Creative Producer (Freelance)</div>
+        <ul class="exp-list">
+          <li>Directed and supervised multimedia projects end-to-end — from concept development through final execution — for diverse clients across Mumbai.</li>
+          <li>Specialised in visual storytelling, creative campaigns, and building brand awareness through innovative media solutions.</li>
+          <li>Managed timelines, resources, and budgets to consistently deliver high-quality content meeting client expectations.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-period">May 2014 – Sep 2015</div>
+        <div class="exp-org">Sri Adhikari Brothers &amp; Katalyst Create</div>
+      </div>
+      <div>
+        <div class="exp-title">Senior Supervising Promo Producer</div>
+        <ul class="exp-list">
+          <li>Provided creative direction for Zee Zindagi Channel projects via agency Marching Ants.</li>
+          <li>Oversaw the entire promotional content production pipeline from ideation to delivery, ensuring alignment with channel and client branding goals.</li>
+          <li>Led the research division for promotional strategies, analysing viewership trends across multiple television properties and directing data-informed script development.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-period">Jan 2013 – Apr 2014</div>
+        <div class="exp-org">Prime Focus World</div>
+      </div>
+      <div>
+        <div class="exp-title">Creative Producer</div>
+        <ul class="exp-list">
+          <li>Developed strategic marketing programs for a global visual entertainment services company, producing creative concepts, storyboards, and scripts focused on audiovisual content.</li>
+          <li>Utilised audience preference data to guide creative direction of global media campaigns and optimise promotional content for diverse segments.</li>
+          <li>Coordinated with internal and external stakeholders for timely, impactful delivery of campaign assets at major industry events.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-period">Jan 2008 – Dec 2011</div>
+        <div class="exp-org">Network18 — CNBC TV18 &amp; CNBC Awaaz</div>
+      </div>
+      <div>
+        <div class="exp-title">Show Producer / TV Producer</div>
+        <ul class="exp-list">
+          <li>Produced special feature shows, documentaries, events, and award shows for national audiences — managing the full production lifecycle from pre-production to post.</li>
+          <li>Collaborated with major Indian and international brands: Blackberry, Lufthansa, ICICI, TATA, Bajaj, CEAT, Bank of Baroda, and Accenture.</li>
+          <li>Transformed complex economic data and market trends into structured, factually accurate broadcast scripts; collaborated with data analysts to ensure evidence-based content.</li>
+          <li>Managed client servicing, content research, location scouting, scriptwriting, graphics, and show packaging.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-period">2006 – 2007</div>
+        <div class="exp-org">Freelance / Independent</div>
+      </div>
+      <div>
+        <div class="exp-title">Independent Filmmaker &amp; Assistant Director</div>
+        <ul class="exp-list">
+          <li>Produced and directed <em>Ehsaas</em> — an 18-minute documentary on mental health for Mental Health Foundation, Delhi.</li>
+          <li>Directed <em>Indian Fashion: A Global Brand</em> (20 min) and covered Wills Lifestyle India Fashion Week for FDCI.</li>
+          <li>Directed brand promotion AVs for KAZO (aired on FTV India) and SVAP Lifestyle; worked on telefilm and talk show projects.</li>
+          <li>Worked with New Film Addicts Pvt. Ltd and Panaji Film International; assisted as AP on <em>Nazariya Bachon Ka</em> for DD Bharati.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="stag"><div class="stag-line"></div><span>Professional Expertise</span></div>
+  <h2>What I Bring<br>to Every Project</h2>
+  <p>A unique intersection of creative production, content research, and strategic leadership — built across television, digital platforms, and educational settings.</p>
+
+  <div class="expertise-grid">
+    <div class="exp-card">
+      <div class="exp-card-icon">🎬</div>
+      <div class="exp-card-title">Creative Production</div>
+      <div class="exp-card-desc">End-to-end management of TV shows, documentaries, corporate films, and award events — from concept to final delivery. Proven track record at Network18, Prime Focus World, and K2 Media.</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-card-icon">🔍</div>
+      <div class="exp-card-title">Content Research &amp; Analysis</div>
+      <div class="exp-card-desc">Qualitative research, audience behaviour analysis, literature review, and data interpretation of content and engagement metrics to develop data-informed content strategies.</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-card-icon">📡</div>
+      <div class="exp-card-title">Broadcast &amp; Brand Strategy</div>
+      <div class="exp-card-desc">Expert in AFP (Advertisement-Funded Programs), sponsored feature shows, promotional content, and seamless brand integration within broadcast programming.</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-card-icon">✍️</div>
+      <div class="exp-card-title">Digital Content &amp; Blogging</div>
+      <div class="exp-card-desc">8 years building positivesideofcoin.com — ranked Top 30 Positivity Blog globally — with expertise in SEO-informed content strategy, audience engagement, and digital brand voice.</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-card-icon">🎙️</div>
+      <div class="exp-card-title">Education &amp; Mentorship</div>
+      <div class="exp-card-desc">Guest lecturer at media colleges in Mumbai — covering documentary filmmaking and research methodology — with a commitment to curriculum development and nurturing the next generation of media professionals.</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-card-icon">🌱</div>
+      <div class="exp-card-title">Life Coaching</div>
+      <div class="exp-card-desc">Certified Life Coach and Xtra-Ordinary Speakers Academy graduate. Passionate about self-development, mindfulness, positive thinking, and holistic wellbeing in professional and educational settings.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="stag"><div class="stag-line"></div><span>Core Skills</span></div>
+  <h2>Capabilities &amp; Strengths</h2>
+  <div class="skills-cols" id="skillsGrid">
+    <div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-name">Content Creation &amp; Strategy</span><span class="skill-pct">95%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-w=".95"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-name">TV Production &amp; Direction</span><span class="skill-pct">95%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-w=".95"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-name">Qualitative Research &amp; Analysis</span><span class="skill-pct">90%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-w=".90"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-name">Project &amp; People Management</span><span class="skill-pct">90%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-w=".90"></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-name">Brand Integration &amp; AFP Shows</span><span class="skill-pct">92%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-w=".92"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-name">Script Writing &amp; Documentation</span><span class="skill-pct">88%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-w=".88"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-name">Audience Engagement &amp; Digital</span><span class="skill-pct">85%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-w=".85"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-name">Post-Production Oversight</span><span class="skill-pct">85%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-w=".85"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="stag"><div class="stag-line"></div><span>Education &amp; Certifications</span></div>
+  <h2>Academic Foundation</h2>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-badge">Master's Degree</div>
+      <div class="edu-deg">M.A. Mass Communication &amp; Journalism</div>
+      <div class="edu-inst">Apeejay Institute of Journalism &amp; Mass Communication, Delhi</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-badge">Bachelor's Degree</div>
+      <div class="edu-deg">B.Com — Bachelor of Commerce</div>
+      <div class="edu-inst">S.V.S.D.P.G. College, Himachal Pradesh University</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-badge">Certification</div>
+      <div class="edu-deg">Life Coaching</div>
+      <div class="edu-inst">Research-Based Behavioural Intervention</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-badge">Certification</div>
+      <div class="edu-deg">Xtra-Ordinary Speakers Academy Masterclass</div>
+      <div class="edu-inst">Public Speaking &amp; Communication Excellence</div>
+    </div>
+  </div>
+</section>
+
+<!-- RECOGNITION -->
+<section id="recognition">
+  <div class="stag"><div class="stag-line"></div><span>Recognition &amp; Highlights</span></div>
+  <h2>Notable Achievements</h2>
+  <div class="rec-grid">
+    <div class="rec-card">
+      <div class="rec-num">01</div>
+      <div class="rec-title">Top 30 Positivity Blog — 2019</div>
+      <div class="rec-desc">Positive Side of the Coin recognised globally as one of the top 30 positivity and wellness blogs worldwide.</div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">02</div>
+      <div class="rec-title">Top 100 Indian Lifestyle Blogger — 2019</div>
+      <div class="rec-desc">Blog ranked among the top 100 lifestyle blogs in India, reflecting consistent audience engagement and content quality.</div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">03</div>
+      <div class="rec-title">National Brand Campaigns</div>
+      <div class="rec-desc">Delivered sponsored media campaigns for Blackberry, Lufthansa, ICICI, TATA, Bajaj, CEAT, Bank of Baroda, and Accenture on national television.</div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">04</div>
+      <div class="rec-title">Documentary — Mental Health Foundation</div>
+      <div class="rec-desc">Directed Ehsaas — an 18-minute documentary raising awareness on mental health — an early milestone reflecting long-standing social commitment.</div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">05</div>
+      <div class="rec-title">Wills Lifestyle India Fashion Week</div>
+      <div class="rec-desc">Produced full event coverage for FDCI's prestigious Wills Lifestyle India Fashion Week — directing documentary and AV content.</div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">06</div>
+      <div class="rec-title">Guest Lecturer — Media Education</div>
+      <div class="rec-desc">Invited to deliver lectures at Aat Media College, Mumbai, mentoring aspiring filmmakers and media researchers.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="stag"><div class="stag-line"></div><span>Get in Touch</span></div>
+  <h2>Let's Create<br><em style="font-style:italic;color:var(--gold2)">Something Together</em></h2>
+  <p class="contact-sub">Open to media research roles, content strategy, creative production projects, and speaking engagements. Based in Chandigarh — open to remote work.</p>
+  <div class="contact-blocks">
+    <a class="cblock" href="mailto:anjali.sharma3@gmail.com">
+      <div class="cb-lbl">Email</div>
+      <div class="cb-val">anjali.sharma3@gmail.com</div>
+    </a>
+    <a class="cblock" href="tel:+919820171332">
+      <div class="cb-lbl">Phone</div>
+      <div class="cb-val">+91-9820171332</div>
+    </a>
+    <a class="cblock" href="https://www.positivesideofcoin.com" target="_blank">
+      <div class="cb-lbl">Blog</div>
+      <div class="cb-val">positivesideofcoin.com</div>
+    </a>
+    <a class="cblock" href="https://www.linkedin.com/in/anjali-sharma-817a2a3" target="_blank">
+      <div class="cb-lbl">LinkedIn</div>
+      <div class="cb-val">anjali-sharma-817a2a3</div>
+    </a>
+  </div>
+  <a class="btn btn-gold" href="mailto:anjali.sharma3@gmail.com">Send me an Email</a>
+</section>
+
+<footer>© 2026 Anjali Sharma &nbsp;·&nbsp; Creative Producer &amp; Media Professional &nbsp;·&nbsp; Chandigarh, India</footer>
+
+<script>
+  // Animate skill bars on scroll
+  const fills = document.querySelectorAll('.skill-fill');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const w = el.dataset.w;
+        setTimeout(() => {
+          el.style.transition = 'transform 1.2s cubic-bezier(.4,0,.2,1)';
+          el.style.transform = `scaleX(${w})`;
+        }, 120);
+        obs.unobserve(el);
+      }
+    });
+  }, { threshold: 0.3 });
+  fills.forEach(f => obs.observe(f));
+
+  // Nav active highlight
+  const secs = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    secs.forEach(s => { if (window.scrollY >= s.offsetTop - 130) cur = s.id; });
+    links.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--gold2)' : '';
+    });
+  });
+</script>
+</body>
+</html>
